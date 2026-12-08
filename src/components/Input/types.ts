@@ -3,7 +3,13 @@ import { VARIANT_VALUES } from '../Button/constants';
 
 export type BBBInputButtonVariant = typeof VARIANT_VALUES[number];
 
-export interface BBBInputProps {
+/** Native `<textarea>` attributes the component sets itself, or that would restyle it, so they are not forwarded. */
+type OwnTextAreaAttributes = 'value' | 'defaultValue' | 'onChange' | 'onSubmit' | 'rows' | 'placeholder'
+  | 'disabled' | 'maxLength' | 'autoFocus' | 'id' | 'aria-label' | 'aria-describedby' | 'children'
+  | 'className' | 'style';
+
+/** Every other native `<textarea>` attribute and event handler (`onFocus`, `onBlur`, `onPaste`, `spellCheck`...) is forwarded to the underlying `<textarea>`. */
+export interface BBBInputProps extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, OwnTextAreaAttributes> {
   /** Label displayed above the field. */
   label?: string;
 
@@ -87,6 +93,9 @@ export interface BBBInputProps {
 
   /** Additional `aria-describedby` id(s), merged with the helper text's id when it's visible. */
   'aria-describedby'?: string;
+
+  /** Called before the built-in key handling; call `event.preventDefault()` to skip it (e.g. to keep Enter from submitting). */
+  onKeyDown?: React.KeyboardEventHandler<HTMLTextAreaElement>;
 }
 
 export interface StyledContainerProps {

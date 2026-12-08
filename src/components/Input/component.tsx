@@ -43,6 +43,8 @@ function Input({
   id,
   'aria-label': ariaLabel,
   'aria-describedby': ariaDescribedBy,
+  onKeyDown,
+  ...textAreaProps
 }: BBBInputProps): JSX.Element {
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState('');
@@ -126,11 +128,13 @@ function Input({
   }, [disabled, currentValue, onSubmit, isControlled, showSentFeedback, sentFeedbackDuration]);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    onKeyDown?.(e);
+    if (e.defaultPrevented) return;
     if (e.key === 'Enter' && !e.shiftKey && submitOnEnter) {
       e.preventDefault();
       submit();
     }
-  }, [submitOnEnter, submit]);
+  }, [onKeyDown, submitOnEnter, submit]);
 
   const showHelper = Boolean(helperText) || isFeedbackVisible;
   const helperElementId = showHelper ? `${fieldId}-helper` : undefined;
@@ -168,6 +172,7 @@ function Input({
       {label && <Styled.Label htmlFor={fieldId}>{label}</Styled.Label>}
       <Styled.FieldContainer $disabled={disabled} $error={error}>
         <Styled.TextArea
+          {...textAreaProps}
           ref={setRefs}
           id={fieldId}
           rows={minRows}

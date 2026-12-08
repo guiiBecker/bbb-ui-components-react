@@ -75,6 +75,26 @@ import { MdEmojiEmotions } from 'react-icons/md';
 />
 ```
 
+### With native textarea events and attributes
+```jsx
+<BBBInput
+  label="Message"
+  buttonIcon={<MdSend />}
+  buttonAriaLabel="Send message"
+  spellCheck={false}
+  onFocus={() => setTyping(true)}
+  onBlur={() => setTyping(false)}
+  onKeyDown={(event) => {
+    // Edit the last message instead of moving the caret.
+    if (event.key === 'ArrowUp' && !event.currentTarget.value) {
+      event.preventDefault();
+      editLastMessage();
+    }
+  }}
+  onSubmit={(value) => handleSend(value)}
+/>
+```
+
 ## Props
 
 | Property               | Type                                   | Default          | Description                                                                                          |
@@ -106,6 +126,8 @@ import { MdEmojiEmotions } from 'react-icons/md';
 | `inputRef`               | `React.Ref<HTMLTextAreaElement>`         |                    | Ref forwarded to the underlying `<textarea>` element.                                                   |
 | `aria-label`             | `string`                                 |                    | Accessible name for the field, for cases with no visible `label`.                                       |
 | `aria-describedby`       | `string`                                 |                    | Extra `aria-describedby` id(s), combined with the helper/feedback text's own id when one is rendered.   |
+| `onKeyDown`              | `React.KeyboardEventHandler<HTMLTextAreaElement>` |           | Called before the built-in key handling; call `event.preventDefault()` to skip it (e.g. to keep Enter from submitting). |
+| other `<textarea>` attributes | `React.TextareaHTMLAttributes<HTMLTextAreaElement>` |      | Forwarded to the `<textarea>` (`onFocus`, `onBlur`, `onPaste`, `spellCheck`, `autoComplete`...). `className` and `style` are not accepted. |
 
 ## Behavior Notes
 
@@ -114,5 +136,6 @@ import { MdEmojiEmotions } from 'react-icons/md';
 - **Controlled mode**: when `value` + `onChange` are both provided, the parent owns the value entirely; clearing it after submit (if desired) is the consumer's responsibility, typically inside `onSubmit`.
 - **Empty submits are ignored**: submitting a blank or whitespace-only value is a no-op — the field never sends empty messages.
 - **Enter to submit**: with `submitOnEnter` (default `true`), Enter submits and Shift+Enter inserts a newline. With `submitOnEnter={false}`, Enter always inserts a newline and only clicking the button submits.
+- **Custom key handling**: a consumer's `onKeyDown` runs first; if it calls `event.preventDefault()`, the built-in Enter handling is skipped for that key press.
 - **Sent feedback** (`showSentFeedback`, opt-in): a synchronous UI affordance — it fires right after `onSubmit` is called, regardless of whether that call succeeds asynchronously. It's rendered with `role="status"` and `aria-live="polite"`, and accepts any `sentFeedbackContent` (a string, or a custom node).
 - **Action button shape**: when only `buttonIcon` is set (no `buttonLabel`), the action button uses `Button`'s `squared` layout — a compact, icon-only button matching the real chat input's send button (squared corners, not round, sized by its own padding rather than a fixed box). When `buttonLabel` is set, it falls back to `Button`'s default layout (`size="sm"`), which is the one that renders a text label.

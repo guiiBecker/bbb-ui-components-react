@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fn } from 'storybook/test';
 import { MdSend, MdCheckCircle, MdEmojiEmotions } from 'react-icons/md';
 import { VARIANT_VALUES, DEFAULT_VARIANT } from '../Button/constants';
 import BBBInput from './component';
@@ -74,6 +75,14 @@ const meta = {
     maxRows: {
       control: { type: 'number', min: 1, max: 10, step: 1 },
       description: 'Maximum number of rows before the field scrolls internally.',
+    },
+    onKeyDown: {
+      control: false,
+      description: 'Called before the built-in key handling; call `event.preventDefault()` to skip it (e.g. to keep Enter from submitting).',
+    },
+    onFocus: {
+      control: false,
+      description: 'Native `<textarea>` event, forwarded like every other attribute the component does not set itself (`onBlur`, `onPaste`, `spellCheck`...).',
     },
   },
 } satisfies Meta<typeof BBBInput>;
@@ -225,5 +234,31 @@ export const Disabled: Story = {
     buttonAriaLabel: 'Send message',
     disabled: true,
     onSubmit: (value: string) => console.log('onSubmit:', value),
+  },
+};
+
+/** Native textarea events reach the consumer: `onFocus` runs, and an `onKeyDown` that prevents Enter keeps it from submitting. */
+export const WithKeyAndFocusHandlers: Story = {
+  args: {
+    label: 'Message',
+    placeholder: 'Enter does not submit here...',
+    buttonIcon: <MdSend />,
+    buttonAriaLabel: 'Send message',
+    spellCheck: false,
+    onFocus: fn(),
+    onKeyDown: fn((event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+      if (event.key === 'Enter') event.preventDefault();
+    }),
+    onSubmit: fn(),
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    const field = canvas.getByLabelText('Message');
+    await userEvent.click(field);
+    await expect(args.onFocus).toHaveBeenCalled();
+    await userEvent.type(field, 'Hello{Enter}');
+    await expect(args.onKeyDown).toHaveBeenCalled();
+    await expect(args.onSubmit).not.toHaveBeenCalled();
+    await expect(field).toHaveValue('Hello');
+    await expect(field).toHaveAttribute('spellcheck', 'false');
   },
 };
