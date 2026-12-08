@@ -45,6 +45,10 @@ const meta = {
       control: false,
       description: "Content shown in place of the image and the initials, on the avatar's color, such as an emoji or an icon.",
     },
+    dataTest: {
+      control: 'text',
+      description: 'Value for the data-test attribute on the avatar element (the `<img>`, or the initials/content box).',
+    },
     disableTooltip: {
       control: 'boolean',
       description: 'Disables the tooltip that shows the full `name` on hover.',

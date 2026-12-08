@@ -36,6 +36,7 @@ function Avatar({
   isTalking = false,
   disableTooltip = false,
   children,
+  dataTest,
 }: AvatarProps): JSX.Element {
   const [hasImageError, setHasImageError] = useState(false);
   const resolvedColor = color || (isYou ? colorUserYou : getFallbackColor(name));
@@ -51,6 +52,7 @@ function Avatar({
     <Styled.AvatarImage
       src={avatarUrl}
       alt={name}
+      data-test={dataTest}
       $size={size}
       $color={resolvedColor}
       $isModerator={isModerator}
@@ -58,7 +60,13 @@ function Avatar({
       onError={() => setHasImageError(true)}
     />
   ) : (
-    <Styled.AvatarInitials $size={size} $color={resolvedColor} $isModerator={isModerator} $isTalking={isTalking}>
+    <Styled.AvatarInitials
+      data-test={dataTest}
+      $size={size}
+      $color={resolvedColor}
+      $isModerator={isModerator}
+      $isTalking={isTalking}
+    >
       {hasCustomContent ? children : getInitials(name)}
     </Styled.AvatarInitials>
   );

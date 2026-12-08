@@ -38,6 +38,9 @@ export interface AvatarProps {
   /** Content shown in place of the image and the initials, on the avatar's color, such as an emoji or an icon. */
   children?: React.ReactNode;
 
+  /** Value for the `data-test` attribute on the avatar element (the `<img>`, or the initials/content box). */
+  dataTest?: string;
+
   /** Disables the tooltip that shows the full `name` on hover. @default false */
   disableTooltip?: boolean;
 }

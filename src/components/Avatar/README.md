@@ -96,4 +96,5 @@ import { BBBAvatar } from 'bbb-ui-components-react';
 | `isYou`          | `boolean`            | `false`                                      | Marks this avatar as belonging to the current user, applying BBB's "you" color in place of the fallback/computed color. Ignored when `color` is set. |
 | `isTalking`      | `boolean`            | `false`                                      | Shows a pulsing ring around the avatar, in its own color, matching BBB's talking indicator.                                    |
 | `children`       | `React.ReactNode`    |                                              | Content shown in place of the image and the initials, on the avatar's color, such as an emoji or an icon.                     |
+| `dataTest`       | `string`             |                                              | The `data-test` attribute on the avatar element: the `<img>`, or the initials/content box.                                    |
 | `disableTooltip` | `boolean`            | `false`                                      | Disables the tooltip that shows the full `name` on hover.                                                                      |
