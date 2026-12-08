@@ -23,7 +23,7 @@ const meta = {
     size: {
       control: 'select',
       options: AVATAR_SIZE_VALUES,
-      description: 'Size variant of the avatar.',
+      description: "Size variant ('small', 'medium', 'large') or a CSS length such as '2.5rem'; with a length, the initials scale to 37.5% of it.",
       table: { defaultValue: { summary: `${DEFAULT_AVATAR_SIZE}` } },
     },
     isModerator: {
@@ -109,4 +109,16 @@ export const Talking: Story = {
       <BBBAvatar {...args} name="Arthur Kaminski" isTalking />
     </div>
   ),
+};
+
+/** Sizes the avatar with a CSS length instead of a variant; the initials scale with it. */
+export const CustomSize: Story = {
+  render: (args) => (
+    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+      <BBBAvatar {...args} name="Arthur Kaminski" size="2rem" />
+      <BBBAvatar {...args} name="Arthur Kaminski" size="2.5rem" />
+      <BBBAvatar {...args} name="Arthur Kaminski" size="66px" />
+    </div>
+  ),
+  args: { name: 'Arthur Kaminski' },
 };

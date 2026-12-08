@@ -2,8 +2,11 @@ import { AVATAR_SIZE_VALUES } from './constants';
 
 export type AvatarSize = typeof AVATAR_SIZE_VALUES[number];
 
+// A size variant or any CSS length; `string & {}` keeps the variants in editor autocomplete.
+export type AvatarSizeValue = AvatarSize | (string & {});
+
 export interface StyledAvatarProps {
-  $size: AvatarSize;
+  $size: AvatarSizeValue;
   $color: string;
   $isModerator: boolean;
   $isTalking: boolean;
@@ -19,8 +22,8 @@ export interface AvatarProps {
   /** Background color behind the initials (and border color on the image). @default a color deterministically derived from `name`, or BBB's "you" color when `isYou` is set */
   color?: string;
 
-  /** Size variant of the avatar. @default 'medium' */
-  size?: AvatarSize;
+  /** Size variant ('small', 'medium', 'large') or a CSS length such as '2.5rem'; with a length, the initials scale to 37.5% of it. @default 'medium' */
+  size?: AvatarSizeValue;
 
   /** Renders a rounded-square shape instead of a circle, matching BBB's moderator avatar treatment. @default false */
   isModerator?: boolean;

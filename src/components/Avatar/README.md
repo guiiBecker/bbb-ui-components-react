@@ -41,6 +41,13 @@ import { BBBAvatar } from 'bbb-ui-components-react';
 <BBBAvatar name="Arthur Kaminski" size="large" />
 ```
 
+### Avatar with a custom size
+```jsx
+import { BBBAvatar } from 'bbb-ui-components-react';
+
+<BBBAvatar name="Arthur Kaminski" size="2.5rem" />
+```
+
 ### Moderator avatar
 ```jsx
 import { BBBAvatar } from 'bbb-ui-components-react';
@@ -76,7 +83,7 @@ import { BBBAvatar } from 'bbb-ui-components-react';
 | `name`           | `string`             |                                              | Full name of the user; used to render initials, to derive a deterministic fallback color, and as the tooltip content.          |
 | `avatarUrl`      | `string`             |                                              | URL of the user's avatar image. Falls back to initials when omitted or if the image fails to load.                            |
 | `color`          | `string`             | color deterministically derived from `name` | Background color behind the initials (and border color on the image). Overrides `isYou`.                                     |
-| `size`           | `'small' \| 'medium' \| 'large'` | `'medium'`                        | Size variant of the avatar.                                                                                                     |
+| `size`           | `'small' \| 'medium' \| 'large' \| string` | `'medium'`                 | Size variant, or a CSS length such as `'2.5rem'`; with a length, the initials scale to 37.5% of it.                            |
 | `isModerator`    | `boolean`            | `false`                                      | Renders a rounded-square shape instead of a circle, matching BBB's moderator avatar treatment.                                |
 | `isYou`          | `boolean`            | `false`                                      | Marks this avatar as belonging to the current user, applying BBB's "you" color in place of the fallback/computed color. Ignored when `color` is set. |
 | `isTalking`      | `boolean`            | `false`                                      | Shows a pulsing ring around the avatar, in its own color, matching BBB's talking indicator.                                    |
