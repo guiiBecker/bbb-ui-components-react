@@ -1,0 +1,12 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './component.stories';
+
+<Meta of={Stories} name="Guidelines" />
+
+# BBBAvatar guidelines
+
+## Decisions
+
+- **With `animate` off, a talking avatar shows a static ring instead of no ring.** Users who turn animations off still need to see who is speaking. Rejected: hiding the ring when `animate` is false, because those users would lose the talking cue.
+- **A CSS-length `size` scales the initials to 37.5% of it.** That is the medium variant's ratio (1.125rem on 3rem), so a custom size looks like the built-in ones. Rejected: a separate font-size prop, because every consumer would have to keep the two values in step.
+- **`children` replace both the image and the initials, on the avatar's color.** The client shows a user's reaction in place of their avatar, not on top of it. Rejected: overlaying `children` on the image, because a small emoji over a photo is hard to read.
