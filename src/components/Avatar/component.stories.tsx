@@ -41,6 +41,10 @@ const meta = {
       description: "Shows a pulsing ring around the avatar, in its own color, matching BBB's talking indicator.",
       table: { defaultValue: { summary: 'false' } },
     },
+    children: {
+      control: false,
+      description: "Content shown in place of the image and the initials, on the avatar's color, such as an emoji or an icon.",
+    },
     disableTooltip: {
       control: 'boolean',
       description: 'Disables the tooltip that shows the full `name` on hover.',
@@ -118,6 +122,17 @@ export const CustomSize: Story = {
       <BBBAvatar {...args} name="Arthur Kaminski" size="2rem" />
       <BBBAvatar {...args} name="Arthur Kaminski" size="2.5rem" />
       <BBBAvatar {...args} name="Arthur Kaminski" size="66px" />
+    </div>
+  ),
+  args: { name: 'Arthur Kaminski' },
+};
+
+/** Shows custom content (here, a reaction emoji) in place of the image and the initials. */
+export const CustomContent: Story = {
+  render: (args) => (
+    <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+      <BBBAvatar {...args} name="Arthur Kaminski">😃</BBBAvatar>
+      <BBBAvatar {...args} name="Arthur Kaminski" avatarUrl="https://i.pravatar.cc/150?img=60">👍</BBBAvatar>
     </div>
   ),
   args: { name: 'Arthur Kaminski' },

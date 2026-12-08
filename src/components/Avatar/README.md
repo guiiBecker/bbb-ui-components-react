@@ -48,6 +48,14 @@ import { BBBAvatar } from 'bbb-ui-components-react';
 <BBBAvatar name="Arthur Kaminski" size="2.5rem" />
 ```
 
+### Avatar with custom content
+Children replace the image and the initials, on the avatar's color.
+```jsx
+import { BBBAvatar } from 'bbb-ui-components-react';
+
+<BBBAvatar name="Arthur Kaminski">😃</BBBAvatar>
+```
+
 ### Moderator avatar
 ```jsx
 import { BBBAvatar } from 'bbb-ui-components-react';
@@ -87,4 +95,5 @@ import { BBBAvatar } from 'bbb-ui-components-react';
 | `isModerator`    | `boolean`            | `false`                                      | Renders a rounded-square shape instead of a circle, matching BBB's moderator avatar treatment.                                |
 | `isYou`          | `boolean`            | `false`                                      | Marks this avatar as belonging to the current user, applying BBB's "you" color in place of the fallback/computed color. Ignored when `color` is set. |
 | `isTalking`      | `boolean`            | `false`                                      | Shows a pulsing ring around the avatar, in its own color, matching BBB's talking indicator.                                    |
+| `children`       | `React.ReactNode`    |                                              | Content shown in place of the image and the initials, on the avatar's color, such as an emoji or an icon.                     |
 | `disableTooltip` | `boolean`            | `false`                                      | Disables the tooltip that shows the full `name` on hover.                                                                      |

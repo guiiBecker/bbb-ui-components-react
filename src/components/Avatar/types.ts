@@ -1,3 +1,4 @@
+import type React from 'react';
 import { AVATAR_SIZE_VALUES } from './constants';
 
 export type AvatarSize = typeof AVATAR_SIZE_VALUES[number];
@@ -33,6 +34,9 @@ export interface AvatarProps {
 
   /** Shows a pulsing ring around the avatar, in its own color, matching BBB's talking indicator. @default false */
   isTalking?: boolean;
+
+  /** Content shown in place of the image and the initials, on the avatar's color, such as an emoji or an icon. */
+  children?: React.ReactNode;
 
   /** Disables the tooltip that shows the full `name` on hover. @default false */
   disableTooltip?: boolean;

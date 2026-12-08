@@ -35,6 +35,7 @@ function Avatar({
   isYou = false,
   isTalking = false,
   disableTooltip = false,
+  children,
 }: AvatarProps): JSX.Element {
   const [hasImageError, setHasImageError] = useState(false);
   const resolvedColor = color || (isYou ? colorUserYou : getFallbackColor(name));
@@ -43,7 +44,10 @@ function Avatar({
     setHasImageError(false);
   }, [avatarUrl]);
 
-  const avatarElement = avatarUrl && !hasImageError ? (
+  // Custom content (an emoji, an icon) replaces both the image and the initials.
+  const hasCustomContent = children !== undefined && children !== null && children !== false;
+
+  const avatarElement = !hasCustomContent && avatarUrl && !hasImageError ? (
     <Styled.AvatarImage
       src={avatarUrl}
       alt={name}
@@ -55,7 +59,7 @@ function Avatar({
     />
   ) : (
     <Styled.AvatarInitials $size={size} $color={resolvedColor} $isModerator={isModerator} $isTalking={isTalking}>
-      {getInitials(name)}
+      {hasCustomContent ? children : getInitials(name)}
     </Styled.AvatarInitials>
   );
 
