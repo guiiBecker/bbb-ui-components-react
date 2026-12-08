@@ -49,6 +49,11 @@ const meta = {
       control: 'text',
       description: 'Value for the data-test attribute on the avatar element (the `<img>`, or the initials/content box).',
     },
+    animate: {
+      control: 'boolean',
+      description: 'Animates the talking ring; when false, `isTalking` shows a static ring instead, e.g. when the user turned animations off.',
+      table: { defaultValue: { summary: 'true' } },
+    },
     disableTooltip: {
       control: 'boolean',
       description: 'Disables the tooltip that shows the full `name` on hover.',
@@ -140,4 +145,9 @@ export const CustomContent: Story = {
     </div>
   ),
   args: { name: 'Arthur Kaminski' },
+};
+
+/** Talking indicator without animation: a static ring, for users who turned animations off. */
+export const TalkingWithoutAnimation: Story = {
+  args: { name: 'Arthur Kaminski', isTalking: true, animate: false },
 };

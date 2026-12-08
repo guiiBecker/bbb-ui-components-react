@@ -77,6 +77,13 @@ import { BBBAvatar } from 'bbb-ui-components-react';
 <BBBAvatar name="Arthur Kaminski" isTalking />
 ```
 
+### Talking indicator without animation
+```jsx
+import { BBBAvatar } from 'bbb-ui-components-react';
+
+<BBBAvatar name="Arthur Kaminski" isTalking animate={false} />
+```
+
 ### Avatar without the hover tooltip
 ```jsx
 import { BBBAvatar } from 'bbb-ui-components-react';
@@ -97,4 +104,5 @@ import { BBBAvatar } from 'bbb-ui-components-react';
 | `isTalking`      | `boolean`            | `false`                                      | Shows a pulsing ring around the avatar, in its own color, matching BBB's talking indicator.                                    |
 | `children`       | `React.ReactNode`    |                                              | Content shown in place of the image and the initials, on the avatar's color, such as an emoji or an icon.                     |
 | `dataTest`       | `string`             |                                              | The `data-test` attribute on the avatar element: the `<img>`, or the initials/content box.                                    |
+| `animate`        | `boolean`            | `true`                                       | Animates the talking ring; when `false`, `isTalking` shows a static ring instead (for users who turned animations off).       |
 | `disableTooltip` | `boolean`            | `false`                                      | Disables the tooltip that shows the full `name` on hover.                                                                      |

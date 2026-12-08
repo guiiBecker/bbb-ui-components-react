@@ -24,9 +24,13 @@ const talkingPulse = (color: string) => keyframes`
   100% { box-shadow: 0 0 0 4px transparent; }
 `;
 
+// Without animation, the ring stays still at the size and half the strength of the pulse's start.
 const talkingStyles = css<StyledAvatarProps>`
-  ${({ $isTalking, $color }) => $isTalking && css`
+  ${({ $isTalking, $animate, $color }) => $isTalking && $animate && css`
     animation: ${talkingPulse($color)} 1s infinite ease-in;
+  `}
+  ${({ $isTalking, $animate, $color }) => $isTalking && !$animate && css`
+    box-shadow: 0 0 0 4px color-mix(in srgb, ${$color} 50%, transparent);
   `}
 `;
 

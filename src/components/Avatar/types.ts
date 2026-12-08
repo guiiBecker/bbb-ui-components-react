@@ -11,6 +11,7 @@ export interface StyledAvatarProps {
   $color: string;
   $isModerator: boolean;
   $isTalking: boolean;
+  $animate: boolean;
 }
 
 export interface AvatarProps {
@@ -40,6 +41,9 @@ export interface AvatarProps {
 
   /** Value for the `data-test` attribute on the avatar element (the `<img>`, or the initials/content box). */
   dataTest?: string;
+
+  /** Animates the talking ring; when false, `isTalking` shows a static ring instead, e.g. when the user turned animations off. @default true */
+  animate?: boolean;
 
   /** Disables the tooltip that shows the full `name` on hover. @default false */
   disableTooltip?: boolean;
