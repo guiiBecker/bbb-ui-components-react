@@ -1,0 +1,11 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import * as Stories from './component.stories';
+
+<Meta of={Stories} name="Guidelines" />
+
+# BBBInput guidelines
+
+## Decisions
+
+- **Native `<textarea>` attributes and events are forwarded, except the ones the component sets and `className`/`style`.** The chat form needs focus, paste and key events, and spell-check settings, which a closed prop list cannot keep up with; the look stays owned by the library. Rejected: one prop per attribute, because every new consumer need would wait for a release; and accepting `className`/`style`, because consumers would restyle the field.
+- **The consumer's `onKeyDown` runs before the built-in Enter handling, and `preventDefault()` skips it.** The chat uses keys such as ArrowUp for its own actions, and must be able to keep Enter from submitting in some states. Rejected: running the built-in handling first, because it would submit before the consumer could stop it.
